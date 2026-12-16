@@ -16,6 +16,7 @@ Official reproducible Python backtests powering the **[AlgoVantages YouTube Chan
 | **04** | **200-Day Moving Average, 10-Month SMA & '10 Best Days' Myth** | `SPY, ^IRX, ^GSPC` (`1993-11-12` – `2026-11-24`, `8,314` bars; `1950+`, `19,147` bars) | Daily 200-SMA halved MaxDD (`-55.19%` → `-22.6%`) yet lagged by `$109,018.40` (`215` switches); Monthly 10-SMA cut switches `78.6%` (`46`) to `$217,539.97` (`0.48` Sharpe); **`10/10`** best days clustered below 200-SMA. | [Full Video](https://youtu.be/-Ra3StPvdk8) · [Short #1](https://youtube.com/shorts/OUxR7Kc7qk0) · [Short #2](https://youtube.com/shorts/oBea3Nj5eAA) · [Short #3](https://youtube.com/shorts/VccSa9S4oyY) · [Study (EN)](https://tolgahas.com/en/projects/algovantages/200-day-moving-average-volatility-clustering/) · [Study (TR)](https://tolgahas.com/projeler/algovantages/200-day-moving-average-volatility-clustering/) | [`ep04_sma200_trend_filter/`](./ep04_sma200_trend_filter) |
 | **05** | **SCHD vs. VOO vs. VIG: Dividend Growth, Tax Drag & Snowball** | `SCHD, VOO, VIG` (`2011-10-20` – `2026-12-02`, `3,801` bars) | `VOO` (`$79,384.83`, `14.69%` CAGR) topped `SCHD` (`$68,909.38`, `19.28%` YoC) & `VIG` (`$63,681.16`); `50/50` blend won Sharpe (**`0.68`**); `15%` dividend tax widened VOO's lead to `$12,166.27`; `4%` SWR paid `97.0%` via SCHD dividends. | [@AlgoVantages](https://www.youtube.com/@AlgoVantages) *(Dec 8)* · [Study (EN)](https://tolgahas.com/en/projects/algovantages/schd-vs-voo-dividend-growth/) · [Study (TR)](https://tolgahas.com/projeler/algovantages/schd-vs-voo-dividend-growth/) | [`ep05_schd_voo_dividend_growth/`](./ep05_schd_voo_dividend_growth) |
 | **06** | **60/40 vs. All-Weather vs. Golden Butterfly (`22-Year Backtest`)** | `SPY, VBR, TLT, SHY, GLD` (`2004-11-18` – `2026-12-04`, `5,546` bars; `IJS/IEF/DBC` checks) | Golden Butterfly (`$50,534.66`, **`0.43`** top Sharpe, **`4.40`** Ulcer) beat All-Weather (`$42,622.60`) by `+$7,912.06`; 2022 `SPY–TLT` flipped from `-0.475` to `+0.089` (60/40 `-23.30%` vs. Butterfly `-12.59%`). | [@AlgoVantages](https://www.youtube.com/@AlgoVantages) *(Dec 11)* · [Study (EN)](https://tolgahas.com/en/projects/algovantages/all-weather-vs-golden-butterfly/) · [Study (TR)](https://tolgahas.com/projeler/algovantages/all-weather-vs-golden-butterfly/) | [`ep06_all_weather_golden_butterfly/`](./ep06_all_weather_golden_butterfly) |
+| **07** | **90% SCHD + 10% TQQQ vs. 100% VOO (`15-Year Barbell`)** | `SCHD, TQQQ, VOO, QQQ` (`2011-10-20` – `2026-12-14`, `3,809` bars; `2000–2011` synthetic `IVE/DVY/^IRX` check) | Annual 90/10 (`$112,043.77`, `0.74` Sharpe) beat VOO (`$74,818.81`) by `+$37,224.96` (`95.9%` rolling 5Y win rate); No-Rebal drifted to `67.44%` TQQQ and dropped **`-58.97%`** in 2022; 2000–2011 stress **`-65.70%`**. | [Full Video](https://youtu.be/6q4U7Z-HFTc) · [Short #1](https://youtube.com/shorts/zgDHDEJA4rw) · [Study (EN)](https://tolgahas.com/en/projects/algovantages/schd-tqqq-barbell-backtest/) · [Study (TR)](https://tolgahas.com/projeler/algovantages/schd-tqqq-barbell-backtest/) | [`ep07_schd_tqqq_barbell/`](./ep07_schd_tqqq_barbell) |
 
 ---
 
@@ -43,6 +44,9 @@ python ep05_schd_voo_dividend_growth/schd_voo_dividend_backtest.py
 
 # Run Episode 06
 python ep06_all_weather_golden_butterfly/all_weather_golden_butterfly_backtest.py
+
+# Run Episode 07
+python ep07_schd_tqqq_barbell/schd_tqqq_barbell_backtest.py
 ```
 
 ---
