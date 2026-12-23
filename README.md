@@ -17,6 +17,7 @@ Official reproducible Python backtests powering the **[AlgoVantages YouTube Chan
 | **05** | **SCHD vs. VOO vs. VIG: Dividend Growth, Tax Drag & Snowball** | `SCHD, VOO, VIG` (`2011-10-20` – `2026-12-02`, `3,801` bars) | `VOO` (`$79,384.83`, `14.69%` CAGR) topped `SCHD` (`$68,909.38`, `19.28%` YoC) & `VIG` (`$63,681.16`); `50/50` blend won Sharpe (**`0.68`**); `15%` dividend tax widened VOO's lead to `$12,166.27`; `4%` SWR paid `97.0%` via SCHD dividends. | [Full Video](https://youtu.be/ucNoUdi7HxA) · [Study (EN)](https://tolgahas.com/en/projects/algovantages/schd-vs-voo-dividend-growth/) · [Study (TR)](https://tolgahas.com/projeler/algovantages/schd-vs-voo-dividend-growth/) | [`ep05_schd_voo_dividend_growth/`](./ep05_schd_voo_dividend_growth) |
 | **06** | **60/40 vs. All-Weather vs. Golden Butterfly (`22-Year Backtest`)** | `SPY, VBR, TLT, SHY, GLD` (`2004-11-18` – `2026-12-04`, `5,546` bars; `IJS/IEF/DBC` checks) | Golden Butterfly (`$50,534.66`, **`0.43`** top Sharpe, **`4.40`** Ulcer) beat All-Weather (`$42,622.60`) by `+$7,912.06`; 2022 `SPY–TLT` flipped from `-0.475` to `+0.089` (60/40 `-23.30%` vs. Butterfly `-12.59%`). | [Full Video](https://youtu.be/7m3BJB_qaKw) · [Study (EN)](https://tolgahas.com/en/projects/algovantages/all-weather-vs-golden-butterfly/) · [Study (TR)](https://tolgahas.com/projeler/algovantages/all-weather-vs-golden-butterfly/) | [`ep06_all_weather_golden_butterfly/`](./ep06_all_weather_golden_butterfly) |
 | **07** | **90% SCHD + 10% TQQQ vs. 100% VOO (`15-Year Barbell`)** | `SCHD, TQQQ, VOO, QQQ` (`2011-10-20` – `2026-12-14`, `3,809` bars; `2000–2011` synthetic `IVE/DVY/^IRX` check) | Annual 90/10 (`$112,043.77`, `0.74` Sharpe) beat VOO (`$74,818.81`) by `+$37,224.96` (`95.9%` rolling 5Y win rate); No-Rebal drifted to `67.44%` TQQQ and dropped **`-58.97%`** in 2022; 2000–2011 stress **`-65.70%`**. | [Full Video](https://youtu.be/6q4U7Z-HFTc) · [Short #1](https://youtube.com/shorts/zgDHDEJA4rw) · [Study (EN)](https://tolgahas.com/en/projects/algovantages/schd-tqqq-barbell-backtest/) · [Study (TR)](https://tolgahas.com/projeler/algovantages/schd-tqqq-barbell-backtest/) | [`ep07_schd_tqqq_barbell/`](./ep07_schd_tqqq_barbell) |
+| **08** | **JEPI & JEPQ 8%–11%: 2008 Crash & Tax Stress Test** | `JEPI, JEPQ, SPY, QQQ, SCHD, ^VIX` (`2000-01-03` – `2026-12-21`, `6,783` bars; real ETF era + calibrated proxy) | Real JEPI DRIP (`$196,976.35`, `24%`/`32%` tax cut to `$173.7K`/`$167.3K`) trailed SPY (`$272,180.23`) & SCHD (`$247,770.30` taxed); Oct 2007 GFC proxy Spend fell **`-57.46%`** (`$42,538`) & paycheck dropped **`-35.21%`** (`$919` → `$595/mo`). | [Study (EN)](https://tolgahas.com/en/projects/algovantages/jepi-jepq-2008-crash-stress-test/) · [Study (TR)](https://tolgahas.com/projeler/algovantages/jepi-jepq-2008-crash-stress-test/) | [`ep08_jepi_jepq_crash/`](./ep08_jepi_jepq_crash) |
 
 ---
 
@@ -47,6 +48,9 @@ python ep06_all_weather_golden_butterfly/all_weather_golden_butterfly_backtest.p
 
 # Run Episode 07
 python ep07_schd_tqqq_barbell/schd_tqqq_barbell_backtest.py
+
+# Run Episode 08
+python ep08_jepi_jepq_crash/jepi_jepq_crash_backtest.py
 ```
 
 ---
