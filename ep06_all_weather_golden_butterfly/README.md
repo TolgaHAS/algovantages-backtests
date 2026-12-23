@@ -3,7 +3,7 @@
 Quantitative backtest by **Tolga Has** ([tolgahas.com](https://tolgahas.com)) across `5,546` aligned trading days (`2004-11-18`–`2026-12-04`) using dividend-adjusted `yfinance` daily prices (`SPY, VBR, TLT, SHY, GLD` + `IJS, IEF, DBC` sensitivity checks).
 
 ## Video & Written Study
-- **Full Video Breakdown (YouTube):** [@AlgoVantages](https://www.youtube.com/@AlgoVantages) *(Premiere scheduled `2026-12-11` · 20:00 TSİ)*
+- **Full Video Breakdown (YouTube):** [I Backtested Dalio's All-Weather vs. Golden Butterfly (SPY, VBR, TLT, GLD) — 2022 Broke the Myth](https://youtu.be/7m3BJB_qaKw)
 - **Written Research Brief (EN):** [tolgahas.com — 60/40 vs. All-Weather vs. Golden Butterfly (`22-Year Backtest`)](https://tolgahas.com/en/projects/algovantages/all-weather-vs-golden-butterfly/)
 - **Written Research Brief (TR):** [tolgahas.com — 60/40 vs. All-Weather vs. Golden Butterfly (`22 Yıllık Backtest`)](https://tolgahas.com/projeler/algovantages/all-weather-vs-golden-butterfly/)
 

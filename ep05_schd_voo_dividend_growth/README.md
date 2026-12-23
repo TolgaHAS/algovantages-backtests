@@ -3,7 +3,7 @@
 Quantitative backtest by **Tolga Has** ([tolgahas.com](https://tolgahas.com)) across `3,801` aligned trading days (`2011-10-20`–`2026-12-02`) using `yfinance` (`auto_adjust=False, actions=True`) share-ledger accounting.
 
 ## Video & Written Study
-- **Full Video Breakdown (YouTube):** [@AlgoVantages](https://www.youtube.com/@AlgoVantages) *(Premiere scheduled `2026-12-08` · 20:00 TSİ)*
+- **Full Video Breakdown (YouTube):** [Does Dividend Growth Beat the S&P 500? (SCHD vs. VOO 15-Year Python Backtest)](https://youtu.be/ucNoUdi7HxA)
 - **Written Research Brief (EN):** [tolgahas.com — Does Dividend Growth Beat the S&P 500? (`SCHD` vs. `VOO`)](https://tolgahas.com/en/projects/algovantages/schd-vs-voo-dividend-growth/)
 - **Written Research Brief (TR):** [tolgahas.com — Temettü Büyümesi S&P 500'ü Yener mi? (`SCHD` vs. `VOO`)](https://tolgahas.com/projeler/algovantages/schd-vs-voo-dividend-growth/)
 
