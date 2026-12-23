@@ -5,6 +5,7 @@ Reproduces:
   1. Real ETF Era (2011-10-20 SCHD inception -> present):
      - Ratio spectrum (100/0, 95/5, 90/10, 85/15, 80/20, 70/30)
      - Rebalance rules (Annual, Quarterly, 5% Band, No-Rebalance Drift)
+     - Rebalance timing-luck check (all 12 calendar months & 3 quarterly phase shifts)
      - Unleveraged control (90% SCHD + 10% QQQ) & S&P control (90% VOO + 10% TQQQ)
      - Taxable (15% div + LTCG) vs Roth IRA (0% tax) ledger
   2. Pre-Inception Synthetic Crash Stress Test (2000-01-03 -> 2011-10-19):
@@ -36,7 +37,13 @@ def fetch_actions(ticker: str) -> pd.DataFrame:
     return df[["Close", "Dividends"]].dropna(subset=["Close"]).sort_index()
 
 
-def simulate_barbell(data: dict[str, pd.DataFrame], weights: dict[str, float], rebalance: str = "annual", tax_rate: float = 0.0) -> pd.Series:
+def simulate_barbell(
+    data: dict[str, pd.DataFrame],
+    weights: dict[str, float],
+    rebalance: str = "annual",
+    tax_rate: float = 0.0,
+    rebalance_months: set[int] | None = None,
+) -> pd.Series:
     cols = list(weights.keys())
     dates = data[cols[0]].index
     closes = {c: data[c]["Close"].to_numpy(float) for c in cols}
@@ -44,8 +51,10 @@ def simulate_barbell(data: dict[str, pd.DataFrame], weights: dict[str, float], r
     shares = {c: (INITIAL_CAPITAL * weights[c]) / closes[c][0] for c in cols}
     basis = {c: INITIAL_CAPITAL * weights[c] for c in cols}
     years = dates.year.to_numpy()
+    months = dates.month.to_numpy()
     quarters = dates.to_period("Q")
     last_y, last_q = int(years[0]), quarters[0]
+    last_ym = (int(years[0]), int(months[0]))
     eq = np.zeros(len(dates))
 
     for i in range(len(dates)):
@@ -57,11 +66,15 @@ def simulate_barbell(data: dict[str, pd.DataFrame], weights: dict[str, float], r
         vals = {c: shares[c] * closes[c][i] for c in cols}
         tot = sum(vals.values())
 
-        trigger = (
-            (rebalance == "annual" and int(years[i]) != last_y)
-            or (rebalance == "quarterly" and quarters[i] != last_q)
-            or (rebalance == "band_5" and any(abs(vals[c] / tot - weights[c]) >= 0.05 for c in cols))
-        )
+        ym = (int(years[i]), int(months[i]))
+        if rebalance_months is not None:
+            trigger = ym != last_ym and int(months[i]) in rebalance_months
+        else:
+            trigger = (
+                (rebalance == "annual" and int(years[i]) != last_y)
+                or (rebalance == "quarterly" and quarters[i] != last_q)
+                or (rebalance == "band_5" and any(abs(vals[c] / tot - weights[c]) >= 0.05 for c in cols))
+            )
         if i > 0 and trigger and len(cols) > 1:
             last_y, last_q = int(years[i]), quarters[i]
             sell_sum, cg_tax, buys = 0.0, 0.0, {}
@@ -83,18 +96,27 @@ def simulate_barbell(data: dict[str, pd.DataFrame], weights: dict[str, float], r
                 shares[c] += alloc / closes[c][i]
                 basis[c] += alloc
             tot = sum(shares[c] * closes[c][i] for c in cols)
+        if ym != last_ym:
+            last_ym = ym
         eq[i] = tot
     return pd.Series(eq, index=dates)
 
 
-def report(name: str, eq: pd.Series) -> None:
+def compute_metrics(eq: pd.Series) -> tuple[float, float, float, float, float]:
     yrs = (eq.index[-1] - eq.index[0]).days / 365.25
-    cagr = ((eq.iloc[-1] / INITIAL_CAPITAL) ** (1.0 / yrs) - 1.0) * 100.0
+    final_val = float(eq.iloc[-1])
+    cagr = ((final_val / INITIAL_CAPITAL) ** (1.0 / yrs) - 1.0) * 100.0
     rets = eq.pct_change().dropna()
-    vol = rets.std(ddof=1) * math.sqrt(252.0) * 100.0
-    sharpe = ((rets.mean() * 252.0) - RISK_FREE_RATE) / (rets.std(ddof=1) * math.sqrt(252.0))
-    max_dd = ((eq / eq.cummax()) - 1.0).min() * 100.0
-    print(f"  {name:<34} | Final: ${eq.iloc[-1]:>10,.2f} | CAGR: {cagr:>5.2f}% | Vol: {vol:>5.2f}% | Sharpe: {sharpe:.2f} | MaxDD: {max_dd:>6.2f}%")
+    vol = float(rets.std(ddof=1) * math.sqrt(252.0) * 100.0)
+    sharpe = float(((rets.mean() * 252.0) - RISK_FREE_RATE) / (rets.std(ddof=1) * math.sqrt(252.0)))
+    max_dd = float(((eq / eq.cummax()) - 1.0).min() * 100.0)
+    return final_val, cagr, vol, sharpe, max_dd
+
+
+def report(name: str, eq: pd.Series) -> tuple[float, float, float, float, float]:
+    final_val, cagr, vol, sharpe, max_dd = compute_metrics(eq)
+    print(f"  {name:<34} | Final: ${final_val:>10,.2f} | CAGR: {cagr:>5.2f}% | Vol: {vol:>5.2f}% | Sharpe: {sharpe:.2f} | MaxDD: {max_dd:>6.2f}%")
+    return final_val, cagr, vol, sharpe, max_dd
 
 
 if __name__ == "__main__":
@@ -114,3 +136,36 @@ if __name__ == "__main__":
         ("80/20 SCHD+TQQQ (Annual)", {"SCHD": 0.80, "TQQQ": 0.20}, "annual", 0.0),
     ]:
         report(label, simulate_barbell(aligned, w, rebalance=reb, tax_rate=tax))
+
+    print("\n=== REBALANCE TIMING-LUCK SENSITIVITY (90/10 SCHD+TQQQ, 0% TAX) ===\n")
+    month_names = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    ann_stats = []
+    for m in range(1, 13):
+        st = report(
+            f"Annual — {month_names[m - 1]}",
+            simulate_barbell(aligned, {"SCHD": 0.90, "TQQQ": 0.10}, rebalance="none", rebalance_months={m}),
+        )
+        ann_stats.append((month_names[m - 1], *st))
+    fvs = [r[1] for r in ann_stats]
+    cagrs = [r[2] for r in ann_stats]
+    sharpes = [r[4] for r in ann_stats]
+    min_row = min(ann_stats, key=lambda r: r[1])
+    max_row = max(ann_stats, key=lambda r: r[1])
+    print(
+        f"\n  12-Month Annual Mean: ${np.mean(fvs):,.2f} ({np.mean(cagrs):.2f}% CAGR, {np.mean(sharpes):.2f} Sharpe)"
+        f" | Median: ${np.median(fvs):,.2f}"
+        f" | Min: {min_row[0]} ${min_row[1]:,.2f} | Max: {max_row[0]} ${max_row[1]:,.2f}\n"
+    )
+
+    q_stats = []
+    for lbl, ms in [
+        ("Quarterly — Jan/Apr/Jul/Oct", {1, 4, 7, 10}),
+        ("Quarterly — Feb/May/Aug/Nov", {2, 5, 8, 11}),
+        ("Quarterly — Mar/Jun/Sep/Dec", {3, 6, 9, 12}),
+    ]:
+        st = report(lbl, simulate_barbell(aligned, {"SCHD": 0.90, "TQQQ": 0.10}, rebalance="none", rebalance_months=ms))
+        q_stats.append((lbl, *st))
+    print(
+        f"\n  3-Phase Quarterly Mean: ${np.mean([r[1] for r in q_stats]):,.2f}"
+        f" ({np.mean([r[2] for r in q_stats]):.2f}% CAGR, {np.mean([r[4] for r in q_stats]):.2f} Sharpe)"
+    )

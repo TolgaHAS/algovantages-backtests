@@ -19,6 +19,23 @@ Quantitative backtest by **Tolga Has** ([tolgahas.com](https://tolgahas.com)) ac
 | 90% SCHD + 10% TQQQ (15% Tax) | $96,538.57 | 16.14% | 18.55% | 0.69 | -37.53% | 6.28 |
 | 90% SCHD + 10% QQQ (1x Control) | $71,457.63 | 13.86% | 15.32% | 0.67 | -32.54% | 4.89 |
 
+## Rebalance Timing-Luck Check (12 Calendar Months vs. 3 Quarterly Shifts)
+
+Testing the first trading day of every calendar month (`2011-10-20`–`2026-12-14`, `3,809` trading days, `0%` tax) confirms that **January** (`$112,043.77`, `17.29%` CAGR, `0.74` Sharpe) is the #1 timing outlier across all 12 annual start months, while **August** is the lowest (`$98,183.02`, `16.27%` CAGR, `0.69` Sharpe):
+
+| Schedule | Final Value | CAGR | Sharpe | MaxDD |
+| :--- | ---: | ---: | :---: | ---: |
+| Annual — Jan (Max Outlier) | $112,043.77 | 17.29% | 0.74 | -37.49% |
+| Annual — 12-Month Mean | $103,505.40 | 16.67% | 0.71 | — |
+| Annual — 12-Month Median | $103,382.88 | 16.67% | 0.71 | — |
+| Annual — Aug (Min) | $98,183.02 | 16.27% | 0.69 | -38.46% |
+| Quarterly — Jan/Apr/Jul/Oct | $108,631.38 | 17.05% | 0.73 | -37.49% |
+| Quarterly — Feb/May/Aug/Nov | $99,781.71 | 16.40% | 0.71 | -37.15% |
+| Quarterly — Mar/Jun/Sep/Dec | $101,862.11 | 16.55% | 0.71 | -37.56% |
+| Quarterly — 3-Phase Mean | $103,425.07 | 16.67% | 0.72 | — |
+
+Pre-tax **Annual vs. Quarterly is a statistical tie** (`$103.5K` vs. `$103.4K`, `16.67%` CAGR each). However, even the worst calendar month (`Aug`, `$98,183`, `0.69` Sharpe) beat `100% VOO` (`$74,819`, `0.64` Sharpe) by `+$23,364`, and annual rebalancing's structural edge is 4x lower turnover (`15` vs. `60` trades) plus LTCG holding periods in taxable accounts.
+
 ## Quickstart
 ```bash
 pip install yfinance pandas numpy
